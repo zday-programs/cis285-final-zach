@@ -25,10 +25,10 @@ jest.mock('./prisma', () => ({
   },
 }))
 
-jest.mocked(prisma.$transaction).mockImplementation(
-  (async (callback: (tx: unknown) => unknown) =>
-    callback(prisma)) as never,
-)
+jest
+  .mocked(prisma.$transaction)
+  .mockImplementation((async (callback: (tx: unknown) => unknown) =>
+    callback(prisma)) as never)
 
 let mockIdCount = 0
 jest.mock('./random', () => ({
@@ -297,10 +297,10 @@ describe('updateExpense', () => {
 
   beforeEach(() => {
     jest.clearAllMocks()
-    jest.mocked(prisma.$transaction).mockImplementation(
-      (async (callback: (tx: unknown) => unknown) =>
-        callback(prisma)) as never,
-    )
+    jest
+      .mocked(prisma.$transaction)
+      .mockImplementation((async (callback: (tx: unknown) => unknown) =>
+        callback(prisma)) as never)
   })
 
   it('reschedules the next occurrence from the new expense date', async () => {
@@ -321,7 +321,9 @@ describe('updateExpense', () => {
     beforeEach(() => jest.clearAllMocks())
 
     it('atomically closes only an open group', async () => {
-      jest.mocked(prisma.group.updateMany).mockResolvedValue({ count: 1 } as never)
+      jest
+        .mocked(prisma.group.updateMany)
+        .mockResolvedValue({ count: 1 } as never)
 
       await closeGroup('group-1')
 
@@ -332,7 +334,9 @@ describe('updateExpense', () => {
     })
 
     it('atomically reopens only a closed group', async () => {
-      jest.mocked(prisma.group.updateMany).mockResolvedValue({ count: 1 } as never)
+      jest
+        .mocked(prisma.group.updateMany)
+        .mockResolvedValue({ count: 1 } as never)
 
       await reopenGroup('group-1')
 
@@ -346,10 +350,10 @@ describe('updateExpense', () => {
   describe('closed group expense protection', () => {
     beforeEach(() => {
       jest.clearAllMocks()
-      jest.mocked(prisma.$transaction).mockImplementation(
-        (async (callback: (tx: unknown) => unknown) =>
-          callback(prisma)) as never,
-      )
+      jest
+        .mocked(prisma.$transaction)
+        .mockImplementation((async (callback: (tx: unknown) => unknown) =>
+          callback(prisma)) as never)
     })
 
     const formValues = {
@@ -389,9 +393,9 @@ describe('updateExpense', () => {
       await expect(
         updateExpense('group-1', 'expense-1', formValues),
       ).rejects.toMatchObject({ code: 'FORBIDDEN' })
-      await expect(
-        deleteExpense('group-1', 'expense-1'),
-      ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+      await expect(deleteExpense('group-1', 'expense-1')).rejects.toMatchObject(
+        { code: 'FORBIDDEN' },
+      )
       expect(prisma.expense.update).not.toHaveBeenCalled()
       expect(prisma.expense.delete).not.toHaveBeenCalled()
     })
