@@ -90,3 +90,12 @@ Add focused Jest/Prisma tests around existing helpers and procedures:
 - Open-group tests prove existing create/update/delete, participant validation, and reads remain unchanged.
 - UI tests verify the closed banner, close/reopen controls, and disabled expense actions.
 - Run targeted expense/API tests first, then the existing full test suite for NFR-01.
+
+## 7. Test Results
+
+| Check                                                   | Actual result                                                                 |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `npm test -- --runInBand`                               | Executed; 42 suites passed, 518 tests passed                                  |
+| `npm run check-types`                                   | Executed after implementation; passed                                         |
+| `npx prisma migrate dev --name add_group_closed_status` | Executed; created and applied `20261210025928_add_group_closed_status`        |
+| `npm run seed:demo`                                     | Executed, but the local database credentials denied database access (`P1010`) |

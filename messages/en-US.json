@@ -80,6 +80,10 @@
     "recent": "Recent groups",
     "starred": "Starred groups",
     "archived": "Archived groups",
+    "Closed": {
+      "title": "Closed",
+      "description": "Expense creation and changes are disabled. Group settings remain editable."
+    },
     "archive": "Archive group",
     "unarchive": "Unarchive group",
     "removeRecent": "Remove from recent groups",
@@ -112,6 +116,13 @@
   },
   "GroupForm": {
     "title": "Group information",
+    "Status": {
+      "title": "Group status",
+      "openDescription": "The group is open. Expenses can be created and changed.",
+      "closedDescription": "The group is closed. Expenses cannot be created, changed, or deleted.",
+      "close": "Close Group",
+      "reopen": "Reopen Group"
+    },
     "NameField": {
       "label": "Group name",
       "placeholder": "Summer vacations",

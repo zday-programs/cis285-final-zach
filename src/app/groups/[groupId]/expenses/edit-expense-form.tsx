@@ -63,6 +63,7 @@ export function EditExpenseForm({
         router.push(`/groups/${group.id}`)
       }}
       runtimeFeatureFlags={runtimeFeatureFlags}
+      isClosed={group.isClosed}
     />
   )
 }
