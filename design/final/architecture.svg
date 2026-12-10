@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="248px" preserveAspectRatio="none" style="width:1776px;height:248px;" version="1.1" viewBox="0 0 1776 248" width="1776px" zoomAndPan="magnify"><defs><filter height="300%" id="f1w9o1jjc21xk8" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><text fill="#000000" font-family="sans-serif" font-size="18" lengthAdjust="spacingAndGlyphs" textLength="318" x="732" y="16.708">Spliit - Existing System Architecture</text><!--MD5=[fca8240bc233c06068545f9c8883ae88]
+cluster Frontend--><polygon fill="#FFFFFF" filter="url(#f1w9o1jjc21xk8)" points="191,67.9531,269,67.9531,276,90.25,622,90.25,622,172.9531,191,172.9531,191,67.9531" style="stroke: #000000; stroke-width: 1.5;"/><line style="stroke: #000000; stroke-width: 1.5;" x1="191" x2="276" y1="90.25" y2="90.25"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="72" x="195" y="82.9482">Frontend</text><!--MD5=[b4e09d266be9964199f2622adcc056fa]
+cluster Backend--><polygon fill="#FFFFFF" filter="url(#f1w9o1jjc21xk8)" points="756,44.9531,829,44.9531,836,67.25,1538,67.25,1538,236.9531,756,236.9531,756,44.9531" style="stroke: #000000; stroke-width: 1.5;"/><line style="stroke: #000000; stroke-width: 1.5;" x1="756" x2="836" y1="67.25" y2="67.25"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="67" x="760" y="59.9482">Backend</text><!--MD5=[d7a5c77c0326e13cb0d0f5382ea726b9]
+entity Pages--><rect fill="#FEFECE" filter="url(#f1w9o1jjc21xk8)" height="52.5938" style="stroke: #A80036; stroke-width: 1.5;" width="113" x="207" y="103.4531"/><rect fill="#FEFECE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="202" y="108.4531"/><rect fill="#FEFECE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="202" y="146.0469"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="93" x="217" y="126.4482">Next.js Pages</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="57" x="217" y="142.7451">src/app/</text><!--MD5=[da6faad10ea2976ff9405667d3a41ed5]
+entity React--><rect fill="#FEFECE" filter="url(#f1w9o1jjc21xk8)" height="52.5938" style="stroke: #A80036; stroke-width: 1.5;" width="154" x="452" y="103.4531"/><rect fill="#FEFECE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="447" y="108.4531"/><rect fill="#FEFECE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="447" y="146.0469"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="134" x="462" y="126.4482">React Components</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="119" x="462" y="142.7451">src/components/</text><!--MD5=[6f749c5d97cbceea0d9afe633efbe83a]
+entity TRPC--><rect fill="#FEFECE" filter="url(#f1w9o1jjc21xk8)" height="52.5938" style="stroke: #A80036; stroke-width: 1.5;" width="133" x="772" y="103.4531"/><rect fill="#FEFECE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="767" y="108.4531"/><rect fill="#FEFECE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="767" y="146.0469"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="59" x="782" y="126.4482">tRPC API</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="113" x="782" y="142.7451">src/trpc/routers/</text><!--MD5=[37543c6189ad49c0288bd1868c9070d8]
+entity Logic--><rect fill="#FEFECE" filter="url(#f1w9o1jjc21xk8)" height="52.5938" style="stroke: #A80036; stroke-width: 1.5;" width="109" x="1097" y="167.4531"/><rect fill="#FEFECE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="1092" y="172.4531"/><rect fill="#FEFECE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="1092" y="210.0469"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="89" x="1107" y="190.4482">Shared Logic</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="46" x="1107" y="206.7451">src/lib/</text><!--MD5=[19acf72e2311c0ee0274cf0a25595735]
+entity Prisma--><rect fill="#FEFECE" filter="url(#f1w9o1jjc21xk8)" height="36.2969" style="stroke: #A80036; stroke-width: 1.5;" width="103" x="1419" y="107.9531"/><rect fill="#FEFECE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="1414" y="112.9531"/><rect fill="#FEFECE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="1414" y="134.25"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="83" x="1429" y="130.9482">Prisma ORM</text><!--MD5=[fee662a292a0353a69bd162820bae93b]
+entity User--><ellipse cx="22" cy="98.9531" fill="#FEFECE" filter="url(#f1w9o1jjc21xk8)" rx="8" ry="8" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M22,106.9531 L22,133.9531 M9,114.9531 L35,114.9531 M22,133.9531 L9,148.9531 M22,133.9531 L35,148.9531 " fill="none" filter="url(#f1w9o1jjc21xk8)" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="32" x="6" y="167.4482">User</text><!--MD5=[f9ba5bf973e7832d2ce5ed59077b93f7]
+entity DB--><path d="M1663,113.4531 C1663,103.4531 1713.5,103.4531 1713.5,103.4531 C1713.5,103.4531 1764,103.4531 1764,113.4531 L1764,138.75 C1764,148.75 1713.5,148.75 1713.5,148.75 C1713.5,148.75 1663,148.75 1663,138.75 L1663,113.4531 " fill="#FEFECE" filter="url(#f1w9o1jjc21xk8)" style="stroke: #000000; stroke-width: 1.5;"/><path d="M1663,113.4531 C1663,123.4531 1713.5,123.4531 1713.5,123.4531 C1713.5,123.4531 1764,123.4531 1764,113.4531 " fill="none" style="stroke: #000000; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="81" x="1673" y="140.4482">PostgreSQL</text><!--MD5=[c7f95ea99c43cd5234d1297f86bc3cd1]
+link User to Pages--><path d="M38.35,129.9531 C70.6,129.9531 146.95,129.9531 201.58,129.9531 " fill="none" id="User-&gt;Pages" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="206.79,129.9531,197.79,125.9531,201.79,129.9531,197.79,133.9531,206.79,129.9531" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="105" x="69" y="126.02">Uses application</text><!--MD5=[9649071a0748e8d5a6b1e42bcc7b7b30]
+link Pages to React--><path d="M320.06,129.9531 C356.69,129.9531 405.3,129.9531 446.31,129.9531 " fill="none" id="Pages-&gt;React" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="451.53,129.9531,442.53,125.9531,446.53,129.9531,442.53,133.9531,451.53,129.9531" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="70" x="351" y="126.02">Displays UI</text><!--MD5=[66ae23cd532d2c474617cfdfc8ed11e7]
+link React to TRPC--><path d="M606.01,129.9531 C655.17,129.9531 718.73,129.9531 766.8,129.9531 " fill="none" id="React-&gt;TRPC" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="771.99,129.9531,762.99,125.9531,766.99,129.9531,762.99,133.9531,771.99,129.9531" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="100" x="639" y="126.02">Sends requests</text><!--MD5=[0b9995433be323b851b781e0cfde7456]
+link TRPC to Logic--><path d="M905.08,143.4431 C960.32,154.8131 1038.64,170.9331 1091.84,181.8831 " fill="none" id="TRPC-&gt;Logic" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="1096.9,182.9231,1088.8976,177.1819,1092.0038,181.9096,1087.276,185.0158,1096.9,182.9231" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="113" x="936" y="147.02">Uses shared logic</text><!--MD5=[7c26e324c0008887f63c6654503c59bc]
+link TRPC to Prisma--><path d="M905.25,127.0031 C915.22,126.6131 925.38,126.2431 935,125.9531 C1136.7,119.8231 1187.34,112.4531 1389,119.9531 C1397,120.2531 1405.44,120.7131 1413.73,121.2531 " fill="none" id="TRPC-&gt;Prisma" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="1418.86,121.6031,1410.1556,116.9951,1413.8718,121.2601,1409.6068,124.9762,1418.86,121.6031" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="141" x="1081" y="113.02">Reads and writes data</text><!--MD5=[0ce5ea77235159a9256430e898ecde4e]
+link Logic to Prisma--><path d="M1206.27,182.4131 C1263.97,170.0431 1355.19,150.4731 1413.67,137.9331 " fill="none" id="Logic-&gt;Prisma" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="1418.87,136.8131,1409.2333,134.78,1413.9802,137.8569,1410.9033,142.6037,1418.87,136.8131" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="134" x="1254" y="141.02">Database operations</text><!--MD5=[06038c4ecbd3e20f5c7e082cb371645c]
+link Prisma to DB--><path d="M1522.02,125.9531 C1561.65,125.9531 1616.73,125.9531 1657.47,125.9531 " fill="none" id="Prisma-&gt;DB" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="1662.87,125.9531,1653.87,121.9531,1657.87,125.9531,1653.87,129.9531,1662.87,125.9531" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="77" x="1555" y="122.02">SQL queries</text><!--MD5=[cf9907d4653fac0e0b24516f3d41cab4]
+@startuml
+title Spliit - Existing System Architecture
+
+skinparam componentStyle rectangle
+left to right direction
+
+actor "User" as User
+
+package "Frontend" {
+  [Next.js Pages\nsrc/app/] as Pages
+  [React Components\nsrc/components/] as React
+}
+
+package "Backend" {
+  [tRPC API\nsrc/trpc/routers/] as TRPC
+  [Shared Logic\nsrc/lib/] as Logic
+  [Prisma ORM] as Prisma
+}
+
+database "PostgreSQL" as DB
+
+User - -> Pages : Uses application
+Pages - -> React : Displays UI
+React - -> TRPC : Sends requests
+TRPC - -> Logic : Uses shared logic
+TRPC - -> Prisma : Reads and writes data
+Logic - -> Prisma : Database operations
+Prisma - -> DB : SQL queries
+
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 10:22:07 UTC 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-deb13u1-Debian
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: null
+--></g></svg>

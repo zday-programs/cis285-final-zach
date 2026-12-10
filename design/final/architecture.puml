@@ -1,0 +1,31 @@
+
+@startuml
+title Spliit - Existing System Architecture
+
+skinparam componentStyle rectangle
+left to right direction
+
+actor "User" as User
+
+package "Frontend" {
+  [Next.js Pages\nsrc/app/] as Pages
+  [React Components\nsrc/components/] as React
+}
+
+package "Backend" {
+  [tRPC API\nsrc/trpc/routers/] as TRPC
+  [Shared Logic\nsrc/lib/] as Logic
+  [Prisma ORM] as Prisma
+}
+
+database "PostgreSQL" as DB
+
+User --> Pages : Uses application
+Pages --> React : Displays UI
+React --> TRPC : Sends requests
+TRPC --> Logic : Uses shared logic
+TRPC --> Prisma : Reads and writes data
+Logic --> Prisma : Database operations
+Prisma --> DB : SQL queries
+
+@enduml

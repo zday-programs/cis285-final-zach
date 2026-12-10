@@ -1,0 +1,124 @@
+
+@startuml
+title Spliit - Existing Prisma Data Model
+
+skinparam classAttributeIconSize 0
+hide methods
+left to right direction
+
+class Group {
+  +id : String
+  name : String
+  information : String?
+  currency : String
+  currencyCode : String?
+  createdAt : DateTime
+  deleteAt : DateTime?
+}
+
+class Participant {
+  +id : String
+  name : String
+  groupId : String
+}
+
+class Category {
+  +id : Int
+  grouping : String
+  name : String
+}
+
+class Expense {
+  +id : String
+  groupId : String
+  expenseDate : DateTime
+  title : String
+  categoryId : Int
+  amount : Int
+  originalAmount : Int?
+  originalCurrency : String?
+  conversionRate : Decimal?
+  paidById : String
+  isReimbursement : Boolean
+  splitMode : SplitMode
+  createdAt : DateTime
+  notes : String?
+  recurrenceRule : RecurrenceRule?
+  recurringExpenseLinkId : String?
+}
+
+class ExpensePaidFor {
+  +expenseId : String
+  +participantId : String
+  shares : Int
+}
+
+class ExpenseDocument {
+  +id : String
+  url : String
+  width : Int
+  height : Int
+  expenseId : String?
+}
+
+class RecurringExpenseLink {
+  +id : String
+  groupId : String
+  currentFrameExpenseId : String
+  nextExpenseCreatedAt : DateTime?
+  nextExpenseDate : DateTime
+  anchorDay : Int?
+}
+
+class Activity {
+  +id : String
+  groupId : String
+  time : DateTime
+  activityType : ActivityType
+  participantId : String?
+  expenseId : String?
+  data : String?
+}
+
+enum SplitMode {
+  EVENLY
+  BY_SHARES
+  BY_PERCENTAGE
+  BY_AMOUNT
+}
+
+enum RecurrenceRule {
+  NONE
+  DAILY
+  WEEKLY
+  MONTHLY
+  YEARLY
+}
+
+enum ActivityType {
+  UPDATE_GROUP
+  CREATE_EXPENSE
+  UPDATE_EXPENSE
+  DELETE_EXPENSE
+  SCHEDULE_GROUP_DELETION
+  RESTORE_GROUP
+}
+
+Group "1" -- "0..*" Participant : participants
+Group "1" -- "0..*" Expense : expenses
+Group "1" -- "0..*" Activity : activities
+
+Category "0..1" -- "0..*" Expense : category
+Participant "1" -- "0..*" Expense : paidBy
+
+Expense "1" -- "0..*" ExpensePaidFor : paidFor
+Participant "1" -- "0..*" ExpensePaidFor : shares
+
+Expense "0..1" -- "0..*" ExpenseDocument : documents
+Expense "0..1" -- "1" RecurringExpenseLink : currentFrameExpense
+
+Expense ..> SplitMode
+Expense ..> RecurrenceRule
+Activity ..> ActivityType
+
+@enduml
