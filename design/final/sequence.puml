@@ -1,0 +1,62 @@
+
+@startuml
+title Spliit - Close/Reopen and Expense Protection
+
+actor User
+participant "React Group Settings/UI" as UI
+participant "tRPC Procedure" as API
+participant "Zod Validation" as Zod
+participant "Shared Server Logic" as Logic
+participant "Prisma ORM" as Prisma
+database "PostgreSQL" as DB
+
+== Close or reopen group ==
+User -> UI : Click Close Group or Reopen Group
+UI -> API : Send groupId and requested action
+API -> Zod : Validate groupId
+Zod --> API : Validated input
+
+API -> Logic : closeGroup(groupId) or reopenGroup(groupId)
+Logic -> Prisma : Conditional update in transaction
+Prisma -> DB : UPDATE Group with matching id and current state
+DB --> Prisma : affected row count
+
+alt Group exists and state changed
+    Prisma --> Logic : Success
+    Logic --> API : Updated group status
+    API --> UI : Success response
+    UI --> User : Show Closed/Reopen button and banner
+else Group missing or already in requested state
+    Prisma --> Logic : No state change
+    Logic --> API : NOT_FOUND or CONFLICT error
+    API --> UI : Error response
+    UI --> User : Display error
+end
+
+== Expense modification in a closed group ==
+User -> UI : Attempt create, update, or delete expense
+UI -> API : Send groupId, operation, and expense data
+API -> Zod : Validate operation input
+Zod --> API : Validated input
+
+API -> Logic : Execute expense operation
+Logic -> Prisma : Begin transaction and load group/expense
+Prisma -> DB : SELECT Group and validate matching group/expense
+DB --> Prisma : Group data
+
+alt Group is closed
+    Prisma --> Logic : isClosed=true
+    Logic --> API : FORBIDDEN
+    API --> UI : Closed-group error
+    UI --> User : Rejection without modifying expense data
+else Group is open
+    Logic -> Prisma : Validate participants and write expense/activity atomically
+    Prisma -> DB : COMMIT expense operation
+    DB --> Prisma : Success
+    Prisma --> Logic : Updated expense
+    Logic --> API : Success
+    API --> UI : Success response
+    UI --> User : Updated expense view
+end
+
+@enduml

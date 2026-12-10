@@ -177,6 +177,7 @@ export function ExpenseForm({
   onSubmit,
   onDelete,
   runtimeFeatureFlags,
+  isClosed = false,
 }: {
   group: NonNullable<AppRouterOutput['groups']['get']['group']>
   categories: AppRouterOutput['categories']['list']['categories']
@@ -189,6 +190,7 @@ export function ExpenseForm({
   onSubmit: (value: ExpenseFormValues, participantId?: string) => Promise<void>
   onDelete?: (participantId?: string) => Promise<void>
   runtimeFeatureFlags: RuntimeFeatureFlags
+  isClosed?: boolean
 }) {
   const t = useTranslations('ExpenseForm')
   const locale = useLocale() as Locale
@@ -316,6 +318,7 @@ export function ExpenseForm({
   const sendEvent = useAnalytics()
 
   const submit = async (values: ExpenseFormValues) => {
+    if (isClosed) return
     sendEvent(
       { event: expense ? 'expense: update' : 'expense: create', props: {} },
       `/groups/${group.id}/expenses`,
@@ -1492,11 +1495,12 @@ export function ExpenseForm({
           <SubmitButton
             className="w-full sm:w-auto"
             loadingContent={t(isCreate ? 'creating' : 'saving')}
+            disabled={isClosed}
           >
             <Save className="w-4 h-4 mr-2" />
             {t(isCreate ? 'create' : 'save')}
           </SubmitButton>
-          {!isCreate && onDelete && (
+          {!isCreate && onDelete && !isClosed && (
             <DeletePopup
               onDelete={async () => {
                 sendEvent(

@@ -39,6 +39,7 @@ export function CreateExpenseForm({
       group={group}
       categories={categories}
       expenseId={expenseId}
+      isClosed={group.isClosed}
       onSubmit={async (expenseFormValues, participantId) => {
         try {
           await createExpenseMutateAsync({

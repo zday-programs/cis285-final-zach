@@ -13,6 +13,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Fragment } from 'react'
+import { useCurrentGroup } from '../current-group-context'
 
 type Expense = Awaited<ReturnType<typeof getGroupExpenses>>[number]
 
@@ -61,6 +62,8 @@ export function ExpenseCard({
 }: Props) {
   const router = useRouter()
   const locale = useLocale() as Locale
+  const { group } = useCurrentGroup()
+  const isClosed = group?.isClosed === true
 
   const originalAmount =
     expense.originalAmount != null &&
@@ -83,6 +86,7 @@ export function ExpenseCard({
         expense.isReimbursement && 'italic',
       )}
       onClick={() => {
+        if (isClosed) return
         router.push(`/groups/${groupId}/expenses/${expense.id}/edit`)
       }}
     >

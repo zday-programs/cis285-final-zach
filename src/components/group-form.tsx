@@ -60,6 +60,8 @@ export type Props = {
   defaultCurrencyCode?: string
   /** Whether to offer deleting the group (ENABLE_GROUP_DELETION). */
   enableGroupDeletion?: boolean
+  onCloseGroup?: () => Promise<void>
+  onReopenGroup?: () => Promise<void>
 }
 
 export function GroupForm({
@@ -68,6 +70,8 @@ export function GroupForm({
   protectedParticipantIds = [],
   defaultCurrencyCode = 'USD',
   enableGroupDeletion = false,
+  onCloseGroup,
+  onReopenGroup,
 }: Props) {
   const locale = useLocale()
   const t = useTranslations('GroupForm')
@@ -394,6 +398,40 @@ export function GroupForm({
             </Button>
           )}
         </div>
+
+        {group && (onCloseGroup || onReopenGroup) && (
+          <Card className="mt-8">
+            <CardHeader>
+              <CardTitle>{t('Status.title')}</CardTitle>
+              <CardDescription>
+                {t(
+                  group.isClosed
+                    ? 'Status.closedDescription'
+                    : 'Status.openDescription',
+                )}
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              {group.isClosed ? (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={() => onReopenGroup?.()}
+                >
+                  {t('Status.reopen')}
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={() => onCloseGroup?.()}
+                >
+                  {t('Status.close')}
+                </Button>
+              )}
+            </CardContent>
+          </Card>
+        )}
 
         {enableGroupDeletion && group && !group.deleteAt && (
           <Card className="mt-8 border-red-700">

@@ -13,6 +13,8 @@ export const EditGroup = ({
   const { groupId } = useCurrentGroup()
   const { data, isLoading } = trpc.groups.getDetails.useQuery({ groupId })
   const { mutateAsync } = trpc.groups.update.useMutation()
+  const closeMutation = trpc.groups.close.useMutation()
+  const reopenMutation = trpc.groups.reopen.useMutation()
   const utils = trpc.useUtils()
 
   if (isLoading) return <></>
@@ -26,6 +28,14 @@ export const EditGroup = ({
       }}
       protectedParticipantIds={data?.participantsWithExpenses}
       enableGroupDeletion={runtimeFeatureFlags.enableGroupDeletion}
+      onCloseGroup={async () => {
+        await closeMutation.mutateAsync({ groupId })
+        await utils.groups.invalidate()
+      }}
+      onReopenGroup={async () => {
+        await reopenMutation.mutateAsync({ groupId })
+        await utils.groups.invalidate()
+      }}
     />
   )
 }

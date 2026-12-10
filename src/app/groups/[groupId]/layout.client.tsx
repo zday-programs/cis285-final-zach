@@ -15,6 +15,7 @@ export function GroupLayoutClient({
 }: PropsWithChildren<{ groupId: string }>) {
   const { data, isLoading } = trpc.groups.get.useQuery({ groupId })
   const t = useTranslations('Groups.NotFound')
+  const closedT = useTranslations('Groups.Closed')
   const { toast } = useToast()
 
   useEffect(() => {
@@ -44,6 +45,15 @@ export function GroupLayoutClient({
     <CurrentGroupProvider {...props}>
       <GroupHeader />
       <DeleteGroupNotice />
+      {data?.group?.isClosed && (
+        <div
+          className="mb-4 rounded-md border border-amber-600 bg-amber-50 px-4 py-3 text-amber-900"
+          role="status"
+        >
+          <strong>{closedT('title')}</strong>
+          <span className="ml-2">{closedT('description')}</span>
+        </div>
+      )}
       {children}
       <SaveGroupLocally />
     </CurrentGroupProvider>
