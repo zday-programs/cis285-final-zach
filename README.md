@@ -452,3 +452,64 @@ A provider supplies a transport — where events go — and optionally a `Script
 ## License
 
 MIT, see [LICENSE](./LICENSE).
+
+
+## CIS 285 Final Project - Close/Reopen Group Feature
+
+This project extends the open-source Spliit expense-sharing application by adding the ability to close and reopen expense groups.
+
+### New Feature
+
+- Users can close a group from Group Settings.
+- Closed groups display a visible status banner.
+- Expense creation, editing, and deletion are blocked while a group is closed.
+- Existing expenses remain visible.
+- Users can reopen a group to allow modifications again.
+- Recurring expense generation respects the closed status.
+
+### Running the Application
+
+1. Create a GitHub Codespace from the `main` branch.
+2. Allow the development environment to initialize.
+3. Open port 3000 to access the Spliit application.
+4. If necessary, start the server with:
+
+   `npm run dev`
+
+### Demo Group
+
+The project includes a sample demonstration group with three participants and three expenses.
+
+To create or refresh the demo data:
+
+`npm run seed:demo`
+
+Open the demo group at:
+
+`/groups/final-demo`
+
+The demo seed script is designed to be idempotent.
+
+### Testing
+
+Run the automated test suite:
+
+`npm test -- --runInBand`
+
+Check TypeScript:
+
+`npm run check-types`
+
+Check formatting:
+
+`npm run check-formatting`
+
+The implementation was verified with 518 passing tests across 42 test suites.
+
+### Project Documentation
+
+- Feature plan: `docs/final/feature-plan.md`
+- Architecture diagram: `design/final/architecture.puml`
+- Database diagram: `design/final/data-model.puml`
+- Sequence diagram: `design/final/sequence.puml`
+- AI usage documentation: `AI_LOG.md`
